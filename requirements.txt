@@ -1,0 +1,23 @@
+
+# Web Framework
+fastapi
+uvicorn[standard]
+
+# Google Gemini SDK
+google-genai
+
+# Environment and Configuration
+python-dotenv
+pydantic-settings
+
+# Rate Limiting
+slowapi
+
+# Authentication & Security
+pwdlib[argon2]
+PyJWT
+
+# Testing
+pytest
+httpx
+email-validator

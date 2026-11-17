@@ -1,0 +1,72 @@
+# Environment
+myenv/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+*.backup
+*.bak
+
+# Logs
+*.log
+
+# Test artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+*.phase*-backup
+# Additional database backup snapshots
+*.before-admin
+*.dashboard-backup
+*.phase*_backup
+
+# Generated test reports
+/full-test-results.txt
+/pytest_full.txt
+/pytest_out.txt
+
+# Generated Gemini benchmark reports
+/gemini_benchmark_*.csv
+
+# Accidental root npm lockfile
+/package-lock.json
+
+# Frontend dependencies and build
+**/node_modules/
+**/dist/
+
+# Additional Python environments
+venv/
+**/venv/
+
+# Local database and snapshots
+*.db-*
+*.sqlite-*
+*.pre-token-fix
+
+# Local secrets and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local archives and generated backups
+*.rar
+*.zip
+
+# Step-specific working backups
+*.step*-backup
