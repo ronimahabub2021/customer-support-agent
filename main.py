@@ -15,6 +15,7 @@ from app.api.order_management import router as order_management_router
 from app.api.orders import router as orders_router
 from app.api.support import router as support_router
 from app.core.config import settings
+from app.core.bootstrap import ensure_initial_admin
 from app.core.rate_limit import limiter
 from app.db.database import init_db
 
@@ -27,6 +28,7 @@ async def lifespan(app: FastAPI):
     Initialize the SQLite database when the application starts.
     """
     init_db()
+    ensure_initial_admin()
     yield
 
 

@@ -1,22 +1,20 @@
-# Render Blueprint: backend (Docker + persistent disk) + frontend (static site)
+# Render Blueprint - FREE plan version
+# Backend: free Docker web service (NO persistent disk, sleeps after ~15 min idle)
+# Frontend: free static site
+# The SQLite database is wiped on every restart/redeploy/wake-up.
+# The super admin is re-created automatically from INITIAL_ADMIN_* variables.
 services:
   - type: web
     name: shopbd-api
     runtime: docker
-    plan: starter            # persistent disk needs a paid plan (free plan has no disk)
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
-    disk:
-      name: shopbd-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: APP_ENV
         value: production
       - key: DEBUG
         value: "false"
-      - key: DB_PATH
-        value: /data/chatbot.db
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: GEMINI_API_KEY
@@ -27,6 +25,12 @@ services:
         sync: false          # same value as in your local .env (comma-separated)
       - key: CORS_ORIGINS
         sync: false          # frontend URL, e.g. https://shopbd-frontend.onrender.com
+      - key: INITIAL_ADMIN_NAME
+        value: Super Admin
+      - key: INITIAL_ADMIN_EMAIL
+        sync: false          # your admin login email
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false          # min 12 characters; keep it secret
 
   - type: web
     name: shopbd-frontend
