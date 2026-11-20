@@ -1,0 +1,15 @@
+# Allow-list: only what the backend image needs
+*
+!requirements.txt
+!main.py
+!app/**
+!knowledge/**
+!scripts/**
+
+# Exclusions (must stay AFTER the allow-list)
+**/__pycache__
+**/*.pyc
+**/*.bak
+**/*.backup
+**/*.db
+app/db/database.py.*

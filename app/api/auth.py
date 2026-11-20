@@ -1,10 +1,11 @@
 import logging
 import sqlite3
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.api.dependencies import get_current_customer
 from app.core.config import settings
+from app.core.rate_limit import limiter
 from app.core.security import (
     create_access_token,
     hash_password,
@@ -40,7 +41,8 @@ router = APIRouter(
     response_model=RegisterResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def register_customer_api(payload: RegisterRequest):
+@limiter.limit("5/minute")
+def register_customer_api(request: Request, payload: RegisterRequest):
 
     normalized_email = str(payload.email).strip().lower()
 
@@ -95,7 +97,8 @@ def register_customer_api(payload: RegisterRequest):
     "/login",
     response_model=LoginResponse,
 )
-def login_customer_api(payload: LoginRequest):
+@limiter.limit("10/minute")
+def login_customer_api(request: Request, payload: LoginRequest):
 
     normalized_email = str(payload.email).strip().lower()
 

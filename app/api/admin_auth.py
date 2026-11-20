@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.api.dependencies import get_current_admin
 from app.core.config import settings
+from app.core.rate_limit import limiter
 from app.core.security import (
     create_admin_access_token,
     verify_password,
@@ -55,6 +56,7 @@ def _record_admin_login(
     response_model=AdminLoginResponse,
     status_code=status.HTTP_200_OK,
 )
+@limiter.limit("10/minute")
 def admin_login(
     payload: AdminLoginRequest,
     request: Request,

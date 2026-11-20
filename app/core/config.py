@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     # Rate limit configuration
     RATE_LIMIT_CHAT: str = "60/minute"
 
+    # Comma-separated list of allowed frontend origins
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+
     # JWT authentication configuration
     JWT_SECRET_KEY: SecretStr = SecretStr("")
     JWT_ALGORITHM: str = "HS256"
