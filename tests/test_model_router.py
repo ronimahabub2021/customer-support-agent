@@ -18,11 +18,14 @@ class FakeResponse:
 class TestModelRouter(unittest.TestCase):
     def test_fallback_when_primary_fails(self):
 
-        with patch.object(
+        with(
+            patch.object(model_router, "MODEL_CHAIN", ["primary-model", "fallback-model"]),
+            patch.object(
             model_router.client.models,
             "generate_content",
             side_effect=[FakeError(503), FakeResponse("Fallback successful")],
-        ) as mock_generate:
+        ) as mock_generate,
+        ):
             result = model_router.generate_response("বাংলায় পরিচয় দাও")
 
         self.assertEqual(result, "Fallback successful")
@@ -47,12 +50,11 @@ class TestModelRouter(unittest.TestCase):
     def test_all_models_fail(self):
 
         with (
+            patch.object(model_router, "MODEL_CHAIN", ["primary-model", "fallback-model"]),
             patch.object(
                 model_router.client.models,
                 "generate_content",
                 side_effect=[
-                    FakeError(503),
-                    FakeError(503),
                     FakeError(503),
                     FakeError(503),
                 ],
@@ -61,7 +63,7 @@ class TestModelRouter(unittest.TestCase):
         ):
             model_router.generate_response("Hello")
 
-        self.assertEqual(mock_generate.call_count, len(model_router.MODEL_CHAIN))
+        self.assertEqual(mock_generate.call_count, 2)
 
         print("All models failure test passed!")
 
