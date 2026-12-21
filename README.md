@@ -6,6 +6,8 @@ A full-stack AI customer support system for a demo e-commerce store ("ShopBD", B
 
 > **Demo project.** ShopBD is a demonstration business. All policies, prices and charges in `knowledge/business.md` are sample/demo data and must be approved by a real business owner before any production use. The assistant is prompted to label demo values as demo and never invent prices, stock, or order status.
 
+**Live Demo:** https://shopbd-frontend.onrender.com (API https://shopbd-api-rg4c.onrender.com) (Render free tier — first load may take ~50s to wake)
+ 
 ## Features
 
 **Customer side**
