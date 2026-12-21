@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     # Gemini configuration
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-2.5-flash"
+    # Legacy single-model setting; the router prefers GEMINI_PRIMARY_MODEL.
+    GEMINI_PRIMARY_MODEL: str = "gemini-2.5-flash"
+    GEMINI_FALLBACK_MODELS: str = ""
 
     # Database configuration
     DB_PATH: str = "chatbot.db"
