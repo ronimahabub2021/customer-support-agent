@@ -1,0 +1,36 @@
+flowchart TB
+    subgraph Client["Browser"]
+        CUST["Customer pages<br/>chat · login · register · account"]
+        ADMIN["Admin pages<br/>dashboard · support inbox · orders<br/>customers · admins · audit logs"]
+    end
+
+    subgraph FE["Frontend — React 19 + Vite + Tailwind CSS 4"]
+        SPA["Single-page app<br/>React Router · axios"]
+    end
+
+    subgraph BE["Backend — FastAPI (main.py, app/)"]
+        API["app/api routers<br/>chat · auth · orders · admin_auth<br/>admin_management · dashboard<br/>customer_management · order_management · support"]
+        CORE["app/core<br/>config · prompts · knowledge loader<br/>Gemini model router · security (JWT/Argon2)<br/>rate limiting (slowapi) · admin bootstrap"]
+        DBL["app/db — SQLite data layer<br/>app/schemas — Pydantic schemas"]
+    end
+
+    KB[("knowledge/business.md<br/>demo business knowledge base")]
+    SQLITE[("SQLite database<br/>users · orders · conversations · audit logs")]
+    GEMINI["Google Gemini API<br/>primary model + ordered fallbacks<br/>(google-genai SDK)"]
+
+    CUST --> SPA
+    ADMIN --> SPA
+    SPA -->|"REST, VITE_API_BASE_URL<br/>JWT / guest session token"| API
+    API --> CORE
+    API --> DBL
+    DBL --> SQLITE
+    CORE -->|"full document loaded (cached)<br/>and injected into every chat prompt"| KB
+    CORE -->|"generate_content<br/>retryable errors try next model"| GEMINI
+
+    subgraph Trust["Trust boundaries"]
+        direction LR
+        T1["Guest: hashed session token"]
+        T2["Customer: JWT + order ownership check<br/>(phone last-4 → 5-min order-scoped JWT)"]
+        T3["Admin: JWT + RBAC<br/>(super admin / admin / support)"]
+    end
+    API -.-> Trust
