@@ -1,5 +1,8 @@
 import sqlite3
 import unittest
+import tempfile
+from pathlib import Path
+from app.db import database
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -9,7 +12,17 @@ from main import app
 
 class TestChatAPI(unittest.TestCase):
     def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.db_path = Path(self.temp_dir.name) / "test.db"
+        self.db_patcher = patch.object(database, "DB_PATH", self.db_path)
+        self.db_patcher.start()
+        database.init_db()
         self.client = TestClient(app)
+
+def tearDown(self):
+    self.db_patcher.stop()
+    self.temp_dir.cleanup()
+    
 
     @patch("app.api.chat.generate_response")
     @patch("app.api.chat.load_business_knowledge")
