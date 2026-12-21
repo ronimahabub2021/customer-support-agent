@@ -1,4 +1,6 @@
 # ShopBD AI Support — AI Customer Support Agent
+[![CI](https://github.com/ronimahabub2021/customer-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/ronimahabub2021/customer-support-agent/actions/workflows/ci.yml)
+
 
 A full-stack AI customer support system for a demo e-commerce store ("ShopBD", Bangladesh): customers chat with a Gemini-powered assistant grounded in a written business knowledge base, and can hand off to a human support inbox that admins manage from a dashboard.
 
@@ -27,6 +29,8 @@ A full-stack AI customer support system for a demo e-commerce store ("ShopBD", B
 - 26 pytest modules covering chat, handoff, auth, RBAC, orders, support, dashboard, security, model router and knowledge loading
 
 ## Architecture
+
+Mermaid diagram and architecture notes: [docs/architecture/](docs/architecture/README.md) · Deployment: [docs/deployment.md](docs/deployment.md) · Demo script: [docs/demo-script.md](docs/demo-script.md)
 
 ```
 React + Vite + Tailwind frontend (frontend/)
